@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="معمل ألبان الياسمين — منتجات ألبان طبيعية 100% وحلويات طازجة. اطلب عبر واتساب." />
+  <title>معمل ألبان الياسمين | ألبان طبيعية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand-mark" href="#home">
+      <img src="logo.jpeg" alt="معمل الياسمين" width="44" height="44" />
+      <span>الياسمين</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#dairy">الألبان</a>
+      <a href="#desserts">الحلويات</a>
+      <a href="#order">اطلب الآن</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="سلة الطلب">
+      السلة <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true">
+        <img src="logo.jpeg" alt="" class="hero-logo-art" />
+        <div class="hero-veil"></div>
+      </div>
+      <div class="hero-content">
+        <p class="brand-eyebrow">معمل ألبان</p>
+        <h1 class="brand-title">الياسمين</h1>
+        <p class="hero-lead">ألبان طبيعية… طعم الأصالة بنكهة كل بيت</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#dairy">شوف المنتجات</a>
+          <a class="btn btn-ghost" href="#order">اطلب واتساب</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dairy" id="dairy">
+      <div class="section-head">
+        <h2>منتجات الألبان</h2>
+        <p>اختار المنتج، كمّل بياناتك، والطلب هيوصّل على واتساب</p>
+      </div>
+      <ul class="product-grid" id="dairyGrid"></ul>
+    </section>
+
+    <section class="section desserts" id="desserts">
+      <div class="section-head">
+        <h2>الحلويات الجديدة</h2>
+        <p>نكهات غنية بطعم الياسمين — جاهزة للطلب</p>
+      </div>
+      <ul class="product-grid" id="dessertGrid"></ul>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="section-head">
+        <h2>اطلب عبر واتساب</h2>
+        <p>جاوب على الأسئلة دي، وهنبعتلك الطلب جاهز على واتساب المعمل</p>
+      </div>
+
+      <form class="order-form" id="orderForm">
+        <div class="form-grid">
+          <label>
+            <span>اسمك *</span>
+            <input type="text" name="name" required placeholder="اكتب اسمك" autocomplete="name" />
+          </label>
+          <label>
+            <span>رقم التليفون *</span>
+            <input type="tel" name="phone" required placeholder="01xxxxxxxxx" dir="ltr" autocomplete="tel" />
+          </label>
+          <label class="full">
+            <span>العنوان للتوصيل *</span>
+            <input type="text" name="address" required placeholder="المنطقة / الشارع / علامة مميزة" autocomplete="street-address" />
+          </label>
+          <label>
+            <span>طريقة الاستلام *</span>
+            <select name="delivery" required>
+              <option value="توصيل">توصيل</option>
+              <option value="استلام من المعمل">استلام من المعمل</option>
+            </select>
+          </label>
+          <label>
+            <span>موعد مناسب</span>
+            <input type="text" name="time" placeholder="النهاردة مساءً / بكرة صباحًا..." />
+          </label>
+          <label class="full">
+            <span>ملاحظات إضافية</span>
+            <textarea name="notes" rows="3" placeholder="أي تفاصيل تانية للطلب؟"></textarea>
+          </label>
+        </div>
+
+        <div class="order-summary" id="orderSummary">
+          <h3>المنتجات المختارة</h3>
+          <p class="empty-cart" id="emptyCart">لسه مفيش منتجات — اختار من القائمة فوق</p>
+          <ul id="cartList"></ul>
+          <p class="cart-total" id="cartTotal" hidden></p>
+        </div>
+
+        <button class="btn btn-whatsapp" type="submit" id="sendOrderBtn">
+          إرسال الطلب على واتساب
+        </button>
+      </form>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-layout">
+        <div class="about-copy">
+          <h2>جودة نثقها… وطعم تحبه</h2>
+          <p>
+            في معمل ألبان الياسمين بنقدّم منتجات ألبان طبيعية بطعم البيت الأصيل —
+            من الزبادي والرايب والرز بلبن للكريمة والقريش، مع تشكيلة حلويات جديدة بطعم يفرّق.
+          </p>
+          <ul class="promise-list">
+            <li>منتجات ألبان طبيعية 100%</li>
+            <li>تصنيع يومي ونظافة عالية</li>
+            <li>الطلب بيوصل مباشرة على واتساب</li>
+          </ul>
+        </div>
+        <figure class="about-visual">
+          <img src="menu.jpeg" alt="منيو منتجات معمل الياسمين" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-head">
+        <h2>تواصل معنا</h2>
+        <p>اطلب دلوقتي أو اسأل عن أي منتج</p>
+      </div>
+      <div class="contact-row">
+        <a class="contact-action" href="tel:01201975234">
+          <span class="contact-label">اتصل</span>
+          <strong class="contact-value" dir="ltr">01201975234</strong>
+        </a>
+        <a class="contact-action whatsapp" href="https://wa.me/201201975234" target="_blank" rel="noopener">
+          <span class="contact-label">واتساب</span>
+          <strong class="contact-value">ابعت رسالة</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="logo.jpeg" alt="" width="56" height="56" />
+    <p class="footer-brand">معمل ألبان الياسمين</p>
+    <p class="footer-tag">الياسمين… اسم له طعم</p>
+    <a href="tel:01201975234" dir="ltr">01201975234</a>
+    <p class="copyright">© <span id="year"></span> معمل الياسمين — جميع الحقوق محفوظة</p>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/201201975234" target="_blank" rel="noopener" aria-label="تواصل واتساب">واتساب</a>
+
+  <div class="modal" id="quickModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+      <button class="modal-close" type="button" data-close aria-label="إغلاق">×</button>
+      <div class="modal-product">
+        <img id="quickImg" src="" alt="" />
+        <div>
+          <h3 id="quickTitle"></h3>
+          <p id="quickPrice"></p>
+        </div>
+      </div>
+      <label class="qty-label">
+        <span>الكمية</span>
+        <input type="number" id="quickQty" min="1" value="1" />
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="addToCartBtn">أضف للسلة</button>
+        <button type="button" class="btn btn-whatsapp" id="orderNowBtn">كمّل الطلب على واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
